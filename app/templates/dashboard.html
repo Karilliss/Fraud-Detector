@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Головна · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="page-heading" data-dashboard>
+  <div>
+    <p class="eyebrow">Verification</p>
+    <h1>Перевірка оголошень</h1>
+    <p class="page-summary">Аналізуйте оголошення на ознаки шахрайства та порушення правил.</p>
+  </div>
+  <a href="/history" class="secondary-button button-link">Переглянути історію</a>
+</section>
+
+<section class="panel verification-panel">
+  <div class="panel-header">
+    <div class="panel-heading-copy"><span class="add-icon" aria-hidden="true">+</span><div><p class="eyebrow">Нове подання</p><h2>Дані оголошення</h2></div></div>
+    <span class="status-badge neutral">JPEG / PNG</span>
+  </div>
+  <form class="scan-form submission-form" data-form="submission">
+    <div class="submission-fields">
+      <label class="listing-url-field">Посилання на оголошення<input name="listing_url" type="text" inputmode="url" maxlength="2048" placeholder="https://www.olx.ua/..."></label>
+      <p class="field-hint listing-url-hint">Імпорт доступний для публічних HTTPS-сторінок OLX, Prom, AUTO.RIA, Shafa, Rozetka та інших підтримуваних доменів.</p>
+      <label class="listing-title-field">Заголовок<input name="title" type="text" maxlength="255" autocomplete="off"></label>
+      <label class="description-field">Опис<textarea name="description" rows="5" maxlength="100000"></textarea></label>
+      <div class="submission-options">
+        <label>Фотографії<input name="images" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple></label>
+        <p class="field-hint">До 3 файлів, до 8 MiB кожен. Зображення менше 300 × 300 можуть знизити оцінку.</p>
+        <label>Метадані JSON<textarea name="metadata" rows="3">{"source":"web"}</textarea></label>
+      </div>
+    </div>
+    <div class="submission-submit">
+      <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+      <button class="primary-button" type="submit">Запустити аналіз</button>
+    </div>
+  </form>
+</section>
+
+<section class="dashboard-grid">
+  <section class="panel current-analysis-panel" aria-labelledby="current-title">
+    <div class="panel-header compact">
+      <div><p class="eyebrow">Current Analysis</p><h2 id="current-title">Останній результат</h2></div>
+      <a class="text-link" href="/dashboard">Почати нову</a>
+    </div>
+    <p class="form-message" data-dashboard-message role="status" aria-live="polite"></p>
+    <div class="current-analysis-content" data-current-analysis>
+      <div class="score-ring" data-current-score>—</div>
+      <div class="current-analysis-details">
+        <a class="text-link current-analysis-title" data-current-title href="/history">Перевірки ще не запускались</a>
+        <div class="metric-row"><span>Статус черги</span><strong data-current-status>—</strong></div>
+        <div class="metric-row"><span>Вердикт</span><strong data-current-verdict>—</strong></div>
+      </div>
+    </div>
+    <div class="key-findings" data-current-factors></div>
+    <div class="current-analysis-actions"><a class="primary-button button-link" data-current-report href="/history">Детальний звіт</a></div>
+  </section>
+
+  <aside class="dashboard-rail">
+    <section class="panel recent-panel">
+      <div class="panel-header compact"><div><p class="eyebrow">Recent</p><h2>Ваші дані</h2></div></div>
+      <div class="table-scroll"><table class="data-table recent-table">
+        <thead><tr><th>Подання</th><th>Score</th><th>Статус</th></tr></thead>
+        <tbody data-recent-submissions><tr><td colspan="3">Завантаження…</td></tr></tbody>
+      </table></div>
+      <a class="text-link" href="/history">Уся історія</a>
+    </section>
+    <section class="service-panel">
+      <p class="eyebrow">Service</p>
+      <div class="usage-panel" data-user-usage>
+        <div><small>Перевірки сьогодні</small><strong><span data-quota-used>—</span> / <span data-quota-limit>—</span></strong></div>
+        <progress data-quota-progress max="100" value="0" aria-label="Використана денна квота"></progress>
+        <small>Залишилось: <span data-quota-remaining>—</span></small>
+      </div>
+      <a class="text-link api-docs-link" href="/docs" target="_blank" rel="noreferrer">Документація API · Swagger</a>
+    </section>
+  </aside>
+</section>
+{% endblock %}
