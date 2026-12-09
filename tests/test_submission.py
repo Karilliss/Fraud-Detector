@@ -719,3 +719,24 @@ def test_chord_error_callback_still_completes_the_submission(email_sink, monkeyp
         assert stored.analysis_results["degraded"] is True
     finally:
         db.close()
+
+def test_url_imported_submission_excludes_submitter_behavior(email_sink):
+    RATE_LIMIT_BUCKETS.clear()
+    _register("checker@example.com", email_sink)
+    db = db_session.SessionLocal()
+    try:
+        user = db.query(User).filter(User.email == "checker@example.com").one()
+        listing = {"listing_url": "https://www.olx.ua/item/777"}
+        first = Submission(user_id=str(user.id), title="Same ad", description="Same text", metadata_json=listing)
+        second = Submission(user_id=str(user.id), title="Same ad", description="Same text", metadata_json=listing)
+        db.add_all([first, second])
+        db.commit()
+        behavior = _analysis_context(db, str(second.id))["behavior"]
+    finally:
+        db.close()
+
+    assert behavior["submitter_behavior_excluded"] is True
+    assert behavior["submissions_24h"] == 1
+    assert behavior["active_sessions"] == 0
+    assert behavior["account_age_days"] == 10_000
+    assert behavior["text_reuse_count"] == 0

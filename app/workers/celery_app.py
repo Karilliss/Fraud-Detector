@@ -123,11 +123,18 @@ def _analysis_context(db: Session, submission_id: str) -> dict[str, Any] | None:
         minutes_since_last = max(0.0, (now - latest_created_at).total_seconds() / 60.0)
     else:
         minutes_since_last = 10_000.0
-    text_reuse_count = db.query(func.count(Submission.id)).filter(
+    text_reuse_query = db.query(func.count(Submission.id)).filter(
         Submission.id != submission.id,
         func.lower(func.trim(Submission.title)) == submission.title.strip().lower(),
         func.lower(func.trim(Submission.description)) == submission.description.strip().lower(),
-    ).scalar() or 0
+    )
+    imported_listing = bool(
+        isinstance(submission.metadata_json, dict) and submission.metadata_json.get("listing_url")
+    )
+    if imported_listing and submission.user_id:
+        # URL-імпорт: повторні перевірки того самого оголошення тим самим користувачем — не сигнал.
+        text_reuse_query = text_reuse_query.filter(Submission.user_id.is_distinct_from(submission.user_id))
+    text_reuse_count = text_reuse_query.scalar() or 0
     contact_reuse_count = 0
     if submission.contact_email:
         contact_reuse_query = db.query(func.count(Submission.id)).filter(
@@ -161,6 +168,17 @@ def _analysis_context(db: Session, submission_id: str) -> dict[str, Any] | None:
         "photo_reuse_count": photo_reuse_count,
         "marketplace_author_submissions_24h": int(marketplace_author_submissions_24h),
     }
+    if imported_listing:
+        # Поведінку акаунта перевіряючого не враховуємо: оголошення подано по URL,
+        # релевантні лише ознаки автора з маркетплейсу (marketplace_author_hash).
+        behavior.update({
+            "submissions_1h": 1,
+            "submissions_24h": 1,
+            "minutes_since_last_submission": 10_000.0,
+            "account_age_days": 10_000,
+            "active_sessions": 0,
+            "submitter_behavior_excluded": True,
+        })
     known_photo_hashes = [
         value[0]
         for value in db.query(FraudPhotoHash.phash).filter(FraudPhotoHash.active.is_(True)).limit(10_000).all()
