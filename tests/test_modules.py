@@ -976,3 +976,23 @@ def test_cv_skips_optional_onnx_checks_when_time_budget_is_exhausted(monkeypatch
     assert checks["text_image_consistency"] == "skipped_time_budget"
     assert result["details"]["time_budget_exceeded"] is True
     assert result["details"]["images"][0]["phash"]
+
+def test_isolation_forest_is_skipped_when_submitter_behavior_is_excluded():
+    class AlwaysAnomalousModel:
+        def decision_function(self, rows):
+            return [-0.9]
+
+        def predict(self, rows):
+            return [-1]
+
+    analyzer = MetadataBehaviorAnalyzer()
+    analyzer.model = AlwaysAnomalousModel()
+    analyzer.model_threshold = 0.1
+    behavior = {"submissions_1h": 1, "submissions_24h": 1, "image_count": 1}
+
+    flagged = analyzer.analyze(metadata={}, behavior=behavior, media=[])
+    skipped = analyzer.analyze(metadata={}, behavior={**behavior, "submitter_behavior_excluded": True}, media=[])
+
+    assert "isolation_forest_anomaly" in flagged["risk_factors"]
+    assert "isolation_forest_anomaly" not in skipped["risk_factors"]
+    assert skipped["details"]["isolation_forest_skipped"] == "submitter_behavior_excluded"
