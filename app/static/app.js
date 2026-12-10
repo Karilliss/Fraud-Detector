@@ -609,6 +609,7 @@
   function renderModuleResults(container, results) {
     container.replaceChildren();
     const modules = results?.modules || {};
+    const seenDescriptions = new Set();
     Object.entries(modules).forEach(([name, result]) => {
       const item = document.createElement("div");
       item.className = "module-result";
@@ -617,8 +618,10 @@
       heading.append(element("strong", name.toUpperCase()), element("span", percent(result.score)));
       item.append(heading);
       if (result.degraded) item.append(element("p", "Використано fallback через збій модуля.", "warning-text"));
-      const factors = scoringRiskFactors(name, result, results);
-      factors.forEach((factor) => item.append(element("p", describeRiskFactor(factor), "risk-factor")));
+      const factors = scoringRiskFactors(name, result, results)
+        .map((factor) => describeRiskFactor(factor))
+        .filter((text) => !seenDescriptions.has(text) && seenDescriptions.add(text));
+      factors.forEach((text) => item.append(element("p", text, "risk-factor")));
       if (!factors.length && !result.degraded) item.append(element("p", "Ризикових факторів не виявлено.", "muted-text"));
       appendModuleEvidence(item, name, result, results);
       container.append(item);
@@ -770,7 +773,9 @@
 
       const factors = $("[data-risk-factors]");
       factors.replaceChildren();
-      const allFactors = collectRiskFactors(report.analysis_results);
+      const allFactors = collectRiskFactors(report.analysis_results).filter(
+        (item, index, list) => list.findIndex((other) => other.description === item.description) === index
+      );
       if (!allFactors.length) factors.append(element("li", "Ризикових факторів не виявлено."));
       allFactors.forEach(({ module, description }) => {
         const row = document.createElement("li");
