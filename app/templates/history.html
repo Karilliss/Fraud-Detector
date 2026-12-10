@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Історія · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Check History</p>
+    <h1>Історія перевірок</h1>
+    <p class="page-summary">Перегляд попередніх аналізів і сформованих звітів.</p>
+  </div>
+</section>
+
+<section class="history-summary" data-history-stats>
+  <div class="panel"><small>Усього перевірок</small><strong data-history-total>—</strong></div>
+  <div class="panel"><small>Небезпечні</small><strong data-history-dangerous>—</strong></div>
+  <div class="panel"><small>Середній FraudScore</small><strong data-history-average>—</strong></div>
+  <div class="panel"><small>Завершено</small><strong data-history-completed>—</strong></div>
+</section>
+
+<section class="panel history-panel">
+  <div class="panel-header">
+    <div><p class="eyebrow">Записи</p><h2>Усі подання</h2></div>
+    <div class="history-tools">
+      <button class="secondary-button" type="button" data-action="clear-history">Очистити історію</button>
+      <label class="history-search">Пошук за ID або назвою<input type="search" data-history-search placeholder="Введіть запит…"></label>
+    </div>
+  </div>
+  <p class="form-message" data-history-message role="status" aria-live="polite"></p>
+  <div class="table-scroll">
+    <table class="data-table wide-table history-table">
+      <thead><tr><th>ID</th><th>Заголовок</th><th>Дата</th><th>Статус</th><th>Вердикт</th><th>FraudScore</th><th>Дія</th></tr></thead>
+      <tbody data-history-list><tr><td colspan="7">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

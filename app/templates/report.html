@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Звіт · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="report-heading" data-report data-submission-id="{{ case_id }}">
+  <a href="/history" class="secondary-button report-back" aria-label="До історії">←</a>
+  <div class="report-title-block">
+    <p class="eyebrow">Analysis Report</p>
+    <h1 data-report-title>{{ case_id or "Перевірка" }}</h1>
+    <p class="page-summary" data-report-subtitle></p>
+  </div>
+  <div class="report-actions">
+    <a href="/history" class="secondary-button button-link">Історія</a>
+    <button class="secondary-button" type="button" data-action="previous-check" title="Попередня перевірка">←</button>
+    <button class="secondary-button" type="button" data-action="next-check" title="Наступна перевірка">→</button>
+    <button class="secondary-button" type="button" data-action="export-json">JSON</button>
+    <a class="primary-button button-link" data-report-pdf href="#">PDF</a>
+  </div>
+</section>
+
+<section class="report-stats">
+  <div class="panel report-score-stat">
+    <small>FraudScore</small>
+    <div class="report-score-line"><strong data-report-score>—</strong><span>/ 100</span></div>
+    <div data-report-verdict>—</div>
+  </div>
+  <div class="panel">
+    <small>Статус аналізу</small>
+    <strong class="report-status-value" data-report-status>Завантаження…</strong>
+    <span class="muted-text">Обробка подання</span>
+  </div>
+  <div class="panel">
+    <small>Створено</small>
+    <strong class="report-status-value" data-report-created>—</strong>
+    <span class="muted-text">Дата подання</span>
+  </div>
+</section>
+
+<section class="report-layout">
+  <div class="report-main">
+    <section class="panel">
+      <div class="panel-header compact"><div><p class="eyebrow">Аналіз</p><h2>Результат перевірки</h2></div></div>
+      <p class="report-summary" data-report-summary>Очікування результату аналізу.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header compact"><div><h2>Текст оголошення</h2></div></div>
+      <p class="listing-description" data-report-description>—</p>
+    </section>
+
+    <section class="panel report-media-panel" data-report-media hidden>
+      <div class="panel-header compact"><div><p class="eyebrow">Visual Evidence</p><h2>Зображення та OCR-сигнали</h2></div></div>
+      <p class="warning-text" data-image-text-status hidden></p>
+      <div class="media-evidence-grid" data-report-media-list></div>
+    </section>
+
+    <section class="panel timeline-panel">
+      <div class="panel-header compact"><div><p class="eyebrow">Аудит</p><h2>Історія подання</h2></div></div>
+      <div class="timeline" data-report-history><p class="empty-state">Історія відсутня.</p></div>
+    </section>
+  </div>
+
+  <aside class="report-aside">
+    <section class="panel">
+      <div class="panel-header compact"><div><p class="eyebrow">Detailed Verdicts</p><h2>Фактори ризику</h2></div></div>
+      <ul class="evidence-list" data-risk-factors><li>Поки факторів немає.</li></ul>
+      <div data-aggregate-details></div>
+      <div class="highlighted-phrases" data-risk-spans hidden></div>
+      <div class="module-grid" data-module-results><p class="empty-state">Очікування результату аналізу.</p></div>
+    </section>
+
+    <section class="panel report-action-panel">
+      <div class="panel-header compact"><div><p class="eyebrow">Take Action</p><h2>Модерація</h2></div></div>
+      <p class="metric-row"><span>Рішення</span><strong data-report-moderation>—</strong></p>
+      <form class="appeal-form" data-form="appeal">
+        <label>Оскаржити автоматичний verdict<textarea name="reason" rows="3" required maxlength="5000"></textarea></label>
+        <button class="secondary-button" type="submit">Надіслати оскарження</button>
+        <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Мій кабінет · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Account</p>
+    <h1>Мій кабінет</h1>
+    <p class="page-summary">Сесії, безпека та денний ліміт перевірок.</p>
+  </div>
+</section>
+
+<section class="account-overview">
+  <article class="panel account-identity">
+    <p class="eyebrow">Профіль</p>
+    <div class="account-person">
+      <span class="account-avatar" aria-hidden="true">{{ current_user.email[0]|upper }}</span>
+      <div><h2>{{ current_user.email }}</h2><p class="muted-text">{{ current_user.role.value }}</p></div>
+    </div>
+  </article>
+  <article class="panel account-usage" data-account-usage>
+    <p class="eyebrow">Ліміт</p>
+    <strong><span data-quota-used>—</span> / <span data-quota-limit>—</span></strong>
+    <span>перевірок сьогодні</span>
+    <progress data-quota-progress max="100" value="0" aria-label="Використана денна квота"></progress>
+    <small>Залишилось: <span data-quota-remaining>—</span></small>
+  </article>
+</section>
+
+<section class="panel account-sessions-panel">
+  <div class="panel-header">
+    <div><p class="eyebrow">Security</p><h2>Активні сесії</h2></div>
+    <p class="muted-text">Завершуйте сесії на пристроях, якими більше не користуєтесь.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table session-table">
+      <thead><tr><th>Пристрій</th><th>Створено</th><th>IP</th><th>Стан</th><th></th></tr></thead>
+      <tbody data-account-sessions><tr><td colspan="5">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="form-message" data-session-message role="status" aria-live="polite"></p>
+</section>
+
+<section class="service-panel account-docs">
+  <a class="text-link" href="/docs" target="_blank" rel="noreferrer">Відкрити Swagger документацію</a>
+</section>
+{% endblock %}

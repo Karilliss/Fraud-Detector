@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}Реєстрація{% elif mode == 'verify' %}Підтвердження email{% else %}Вхід{% endif %} · Fraud Detector{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro">
+    <p class="eyebrow">Fraud Detector / {% if mode == 'register' %}Новий акаунт{% elif mode == 'verify' %}Підтвердження{% else %}Вхід до кабінету{% endif %}</p>
+    <h1>{% if mode == 'register' %}Створіть обліковий запис{% elif mode == 'verify' %}Підтвердження адреси{% else %}Увійдіть до системи{% endif %}</h1>
+    {% if mode == 'register' %}
+    <p>Створіть акаунт, щоб перевіряти оголошення та зберігати результати аналізу.</p>
+    {% elif mode == 'verify' %}
+    <p>Підтвердіть адресу електронної пошти, щоб активувати обліковий запис.</p>
+    {% else %}
+    <p>Увійдіть, щоб запускати перевірки та переглядати історію своїх оголошень.</p>
+    {% endif %}
+  </div>
+  <div class="panel auth-panel" data-auth-mode="{{ mode }}"{% if token %} data-verification-token="{{ token }}"{% endif %}>
+    {% if mode == 'login' %}
+    <form data-form="login" class="form-stack">
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <label class="password-field">Пароль<span class="password-input-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="72"><button class="password-toggle" type="button" data-password-toggle="login-password" aria-controls="login-password" aria-label="Перемкнути видимість пароля" title="Перемкнути видимість пароля" aria-pressed="false"><svg class="ui-icon" data-password-icon="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c5.5 0 9 7 9 7a15.7 15.7 0 0 1-3.1 3.9M6.2 6.2C3.9 7.7 2 12 2 12s3.5 7 10 7a10.7 10.7 0 0 0 5.8-1.7" /></svg><svg class="ui-icon" data-password-icon="visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg></button></span></label>
+      <button class="primary-button" type="submit">Увійти</button>
+      <button class="text-button" type="button" data-action="forgot-password">Не пам’ятаю пароль</button>
+      <button class="text-button" type="button" data-action="resend-verification" hidden>Надіслати підтвердження ще раз</button>
+    </form>
+    <form data-form="forgot-password" class="form-stack secondary-form" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <button class="secondary-button" type="submit">Надіслати посилання</button>
+    </form>
+    <form data-form="verification-resend" class="form-stack secondary-form" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <button class="secondary-button" type="submit">Надіслати лист підтвердження</button>
+    </form>
+    {% elif mode == 'register' %}
+    <form data-form="register" class="form-stack">
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <label class="password-field">Пароль<span class="password-input-wrap"><input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" pattern="[A-Za-z0-9]+" title="Для пароля дозволені лише латинські літери (A-Z, a-z) і цифри (0-9). Пробіли та інші символи заборонені."><button class="password-toggle" type="button" data-password-toggle="register-password" aria-controls="register-password" aria-label="Перемкнути видимість пароля" title="Перемкнути видимість пароля" aria-pressed="false"><svg class="ui-icon" data-password-icon="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c5.5 0 9 7 9 7a15.7 15.7 0 0 1-3.1 3.9M6.2 6.2C3.9 7.7 2 12 2 12s3.5 7 10 7a10.7 10.7 0 0 0 5.8-1.7" /></svg><svg class="ui-icon" data-password-icon="visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg></button></span></label>
+      <button class="primary-button" type="submit">Зареєструватися</button>
+    </form>
+    <button class="text-button" type="button" data-action="resend-verification" hidden>Надіслати підтвердження ще раз</button>
+    <form data-form="verification-resend" class="form-stack secondary-form" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      <button class="secondary-button" type="submit">Надіслати лист підтвердження</button>
+    </form>
+    {% else %}
+    <p data-verify-result>Перевіряємо посилання…</p>
+    {% endif %}
+    <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+    {% if mode == 'login' %}<a class="text-link" href="/register">Створити обліковий запис</a>{% endif %}
+    {% if mode == 'register' %}<a class="text-link" href="/login">Уже зареєстровані? Увійти</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

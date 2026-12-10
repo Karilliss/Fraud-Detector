@@ -7,15 +7,19 @@ from app.core.config import settings
 from app.db.base import Base
 import app.db.models  # noqa: F401  (реєстрація моделей для autogenerate)
 
+# Застосунок працює через asyncpg, а Alembic виконує міграції синхронно,
+# тому для міграцій підміняємо драйвер на psycopg2.
+SYNC_DATABASE_URL = settings.database_url.replace("+asyncpg", "+psycopg2")
+
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", SYNC_DATABASE_URL)
 if config.config_file_name:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata
 
 
 def run_migrations_offline():
-    context.configure(url=settings.database_url, target_metadata=target_metadata, literal_binds=True)
+    context.configure(url=SYNC_DATABASE_URL, target_metadata=target_metadata, literal_binds=True)
     with context.begin_transaction():
         context.run_migrations()
 

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Модерація · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Admin Moderation Panel</p>
+    <h1>Черга модерації</h1>
+    <p class="page-summary">Перегляд і вирішення оскаржень користувачів.</p>
+  </div>
+  <a href="/history" class="secondary-button button-link">Історія</a>
+</section>
+
+<section class="moderation-summary" aria-label="Статистика черги">
+  <div class="panel"><small>Відкриті справи</small><strong data-moderation-total>—</strong></div>
+  <div class="panel"><small>Оскарження</small><strong data-moderation-appeals>—</strong></div>
+  <div class="panel"><small>Очікують відповіді</small><strong data-moderation-awaiting>—</strong></div>
+  <div class="panel"><small>DANGEROUS</small><strong data-moderation-dangerous>—</strong></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Disputed Cases Queue</p>
+      <h2>Справи, що потребують рішення</h2>
+    </div>
+    <p class="form-message" data-moderation-message role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data-table wide-table moderation-table">
+      <thead><tr><th>Подання</th><th>Джерело</th><th>Автоматичний вердикт</th><th>FraudScore</th><th>Причина оскарження</th><th>Дія модератора</th></tr></thead>
+      <tbody data-moderation-queue><tr><td colspan="6">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

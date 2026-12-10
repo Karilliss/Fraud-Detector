@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Адміністрування · Fraud Detector{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div><p class="eyebrow">Celery / RabbitMQ</p><h2>Стан обробки</h2></div>
+    <strong class="ops-status" data-ops-status>Перевірка…</strong>
+  </div>
+  <div class="ops-summary" data-admin-ops>
+    <div><small>Воркери</small><strong data-ops-workers>—</strong></div>
+    <div><small>Активні задачі</small><strong data-ops-active>—</strong></div>
+    <div><small>Очікують</small><strong data-ops-reserved>—</strong></div>
+    <div><small>Черги</small><strong data-ops-queues>—</strong></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Система</p>
+      <h1>Адміністрування</h1>
+    </div>
+    <p class="muted-text" data-admin-updated></p>
+  </div>
+  <div class="summary-strip" data-admin-stats>
+    <div><small>Користувачі</small><strong data-stat="users.total">—</strong></div>
+    <div><small>Активні</small><strong data-stat="users.active">—</strong></div>
+    <div><small>Оголошення</small><strong data-stat="submissions.total">—</strong></div>
+    <div><small>Відкриті оскарження</small><strong data-stat="open_appeals">—</strong></div>
+  </div>
+  <div class="admin-breakdown">
+    <div class="distribution-group">
+      <h3>Розподіл вердиктів</h3>
+      {% for verdict in ['SAFE', 'SUSPICIOUS', 'DANGEROUS'] %}
+      <div class="distribution-row">
+        <span>{{ verdict }}</span>
+        <strong data-stat="submissions.by_verdict.{{ verdict }}">0</strong>
+        <div class="mini-bar"><span data-distribution="{{ verdict }}" class="{{ verdict|lower }}"></span></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="distribution-group">
+      <h3>Користувачі за ролями</h3>
+      {% for role in ['USER', 'MODERATOR', 'ADMIN'] %}
+      <div class="role-count-row"><span>{{ role }}</span><strong data-stat="users.by_role.{{ role }}">0</strong></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Нові аналізи</p>
+      <h2>Пороги та ваги FraudScore</h2>
+    </div>
+  </div>
+  <form class="scan-form" data-admin-config>
+    <div class="two-column">
+      <label>Вага NLP<input name="nlp_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Вага CV<input name="cv_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Вага metadata/behavior<input name="metadata_behavior_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Верхня межа SAFE<input name="safe_threshold" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Поріг DANGEROUS<input name="suspicious_threshold" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: поріг SUSPICIOUS<input name="nlp_suspicious_threshold" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: поріг DANGEROUS<input name="nlp_dangerous_threshold" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Поріг нового акаунта, днів<input name="behavior_new_account_days" type="number" min="1" max="3650" step="1" required /></label>
+      <label>Підвищена активність, подань/год<input name="behavior_elevated_submissions_per_hour" type="number" min="1" max="1000" step="1" required /></label>
+      <label>Сплеск активності, подань/год<input name="behavior_burst_submissions_per_hour" type="number" min="1" max="1000" step="1" required /></label>
+      <label>Висока активність, подань/добу<input name="behavior_high_submissions_per_day" type="number" min="1" max="10000" step="1" required /></label>
+      <label>Оголошень одного автора за 24 год<input name="behavior_same_author_listings_per_24h_threshold" type="number" min="1" max="10000" step="1" required /></label>
+      <label>Вага оголошень одного автора<input name="behavior_same_author_listings_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>Інтервал повторних подань, хв<input name="behavior_repeat_interval_minutes" type="number" min="0" max="1440" step="0.5" required /></label>
+      <label>Поріг активних сесій<input name="behavior_active_sessions_threshold" type="number" min="1" max="1000" step="1" required /></label>
+      <label>SigLIP: поріг тексту+опису<input name="cv_text_image_mismatch_logit_threshold" type="number" max="0" step="0.1" required /></label>
+      <label>SigLIP: поріг заголовка<input name="cv_title_image_mismatch_logit_threshold" type="number" max="0" step="0.1" required /></label>
+      <label>NLP: вага терміновості<input name="nlp_urgency_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: вага передоплати<input name="nlp_prepayment_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: вага зовнішнього контакту<input name="nlp_off_platform_contact_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: вага контакту в заголовку<input name="nlp_title_contact_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>NLP: вага шаблонного тексту<input name="nlp_template_text_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага EXIF редактора<input name="cv_editing_software_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага fraud pHash<input name="cv_known_fraud_photo_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага OCR платежу<input name="cv_ocr_payment_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага OCR контакту<input name="cv_ocr_contact_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага водяного знака stock<input name="cv_stock_watermark_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага дубліката фото<input name="cv_duplicate_media_weight" type="number" min="0" max="1" step="0.01" required /></label>
+      <label>CV: вага невідповідності фото<input name="cv_text_image_mismatch_weight" type="number" min="0" max="1" step="0.01" required /></label>
+    </div>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Зберегти конфігурацію</button>
+      <p class="form-message" data-admin-config-message role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div><p class="eyebrow">Аудит</p><h2>Історія змін правил</h2></div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table wide-table">
+      <thead><tr><th>Час</th><th>Адміністратор</th><th>Ваги NLP / CV / Behavior</th><th>Пороги SAFE / DANGEROUS</th><th>Параметри</th></tr></thead>
+      <tbody data-admin-config-history><tr><td colspan="4">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Доступ</p>
+      <h2>Облікові записи</h2>
+    </div>
+  </div>
+  <div class="table-scroll" data-admin-user-id="{{ current_user.id }}">
+    <table class="data-table wide-table">
+      <thead><tr><th>Користувач</th><th>Роль</th><th>Стан</th><th>Дія</th></tr></thead>
+      <tbody data-admin-users><tr><td colspan="4">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="form-message" data-admin-users-message role="status" aria-live="polite"></p>
+</section>
+
+{% endblock %}

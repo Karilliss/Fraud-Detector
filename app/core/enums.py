@@ -17,3 +17,9 @@ class Verdict(str, Enum):
 class ModeratorDecision(str, Enum):
     APPROVED = "APPROVED"
     BLOCKED = "BLOCKED"
+
+
+class UserRole(str, Enum):
+    USER = "USER"
+    ADMIN = "ADMIN"
+    MODERATOR = "MODERATOR"

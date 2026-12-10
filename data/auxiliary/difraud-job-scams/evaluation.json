@@ -1,0 +1,22 @@
+{
+  "source": "https://huggingface.co/datasets/difraud/difraud",
+  "license": "MIT (as declared by the dataset card)",
+  "domain": "English job postings; auxiliary text-only corpus, not marketplace listings",
+  "split": "official held-out test split",
+  "samples": 1430,
+  "positive_fraud": 60,
+  "negative_legitimate": 1370,
+  "model": "TF-IDF (1-2 grams) + class-weighted LogisticRegression",
+  "metrics": {
+    "accuracy": 0.9349650349650349,
+    "precision": 0.36585365853658536,
+    "recall": 0.75,
+    "f1": 0.4918032786885246,
+    "false_positive_rate": 0.05693430656934306,
+    "false_positives": 78,
+    "false_positive_limit": 0.05,
+    "false_positive_limit_passed": false
+  },
+  "accuracy_0_93_observed": true,
+  "project_marketplace_claim_validated": false
+}

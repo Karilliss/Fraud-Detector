@@ -1,0 +1,200 @@
+{
+	"version": "2.0.0",
+	"inputs": [
+		{
+			"id": "imagePath",
+			"type": "promptString",
+			"description": "Container path to a JPEG or PNG, for example /code/images/listing_0024.webp",
+			"default": "/code/images/listing_0024.webp"
+		}
+	],
+	"tasks": [
+		{
+			"label": "Start detector services",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"up",
+				"-d",
+				"--no-build",
+				"api",
+				"worker"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Download pinned AI detector weights",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"python",
+				"scripts/download_ai_image_detector.py"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify AI detector on image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"python",
+				"scripts/verify_ai_image_detector.py",
+				"${input:imagePath}"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Scan high CVEs in API image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"scout",
+				"cves",
+				"fraud-detector-api:latest",
+				"--only-severity",
+				"high"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check Python base image tags",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"manifest",
+				"inspect",
+				"python:3.11-slim"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rescan patched fraud detector image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"scout",
+				"cves",
+				"fraud-detector-api:latest",
+				"--only-severity",
+				"high"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run full tests on patched image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"pytest",
+				"-vv"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run tests on vulnerability-patched image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"pytest",
+				"-vv"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Report patched base image CVEs",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"scout",
+				"cves",
+				"fraud-detector-api:latest",
+				"--only-base",
+				"--only-severity",
+				"high"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run tests on final patched image",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"pytest",
+				"-vv"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify Python 3.11 full test suite",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"pytest",
+				"-vv"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Retrain fraud models on Python 3.11",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"-T",
+				"api",
+				"python",
+				"scripts/train.py",
+				"--split-dir",
+				"/code/artifacts/listing-splits",
+				"--model-path",
+				"/data/models/nlp_model.joblib",
+				"--behavior-model-path",
+				"/data/models/behavior_model.joblib",
+				"--max-false-positive-rate",
+				"0.05",
+				"--seed",
+				"42"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Scan Python 3.11 Bookworm base",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"scout",
+				"cves",
+				"registry://python:3.11-slim-bookworm",
+				"--only-severity",
+				"high"
+			],
+			"isBackground": false
+		}
+	]
+}

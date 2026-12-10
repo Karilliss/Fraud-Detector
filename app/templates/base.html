@@ -1,0 +1,95 @@
+﻿{% macro ui_icon(name) -%}
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if name == 'dashboard' %}
+  <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" />
+  {% elif name == 'history' %}
+  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" />
+  {% elif name == 'moderation' %}
+  <path d="M12 3 19 6v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" />
+  {% elif name == 'admin' %}
+  <circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z" />
+  {% elif name == 'person' %}
+  <circle cx="12" cy="8" r="3" /><path d="M5 21v-1a7 7 0 0 1 14 0v1" />
+  {% elif name == 'moon' %}
+  <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+  {% elif name == 'sun' %}
+  <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+  {% endif %}
+</svg>
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Fraud Detector{% endblock %}</title>
+    <script>
+      try {
+        if (localStorage.getItem("fraudDetectorTheme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/static/styles.css?v=ui-20261209-05" />
+    <script src="/static/i18n.js?v=ui-20261209-12" defer></script>
+    <script src="/static/app.js?v=ui-20261209-14" defer></script>
+  </head>
+  <body>
+    <div class="shell {% if current_user %}app-shell{% else %}public-shell{% endif %}">
+      <header class="topbar">
+        <div class="brand-block">
+          <a class="brand-mark" href="/dashboard" aria-label="Головна">FD</a>
+          <div>
+            <div class="brand-name">Fraud Detector</div>
+            <small>Перевірка оголошень</small>
+          </div>
+        </div>
+
+        {% if current_user %}
+        <nav class="main-nav" aria-label="Основна навігація">
+          <a href="/dashboard" class="nav-link {% if request.url.path == '/dashboard' %}active{% endif %}">{{ ui_icon('dashboard') }}<span>Головна</span></a>
+          <a href="/history" class="nav-link {% if request.url.path == '/history' %}active{% endif %}">{{ ui_icon('history') }}<span>Історія</span></a>
+          {% if current_user.role.value in ['ADMIN', 'MODERATOR'] %}
+          <a href="/moderation" class="nav-link {% if request.url.path == '/moderation' %}active{% endif %}">{{ ui_icon('moderation') }}<span>Модерація</span><span class="nav-badge" data-moderation-badge hidden>0</span></a>
+          {% endif %}
+          {% if current_user.role.value == 'ADMIN' %}
+          <a href="/admin" class="nav-link {% if request.url.path == '/admin' %}active{% endif %}">{{ ui_icon('admin') }}<span>Адміністрування</span></a>
+          {% endif %}
+        </nav>
+        <div class="user-tools">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему" title="Перемкнути тему">
+            <span class="theme-icon theme-icon-moon">{{ ui_icon('moon') }}</span>
+            <span class="theme-icon theme-icon-sun">{{ ui_icon('sun') }}</span>
+          </button>
+          <button class="locale-toggle" type="button" data-language-toggle aria-label="Перемкнути на англійську">EN</button>
+          <a class="user-badge profile-link" href="/account">
+            {{ ui_icon('person') }}
+            <span class="profile-details">
+              <span>{{ current_user.email }}</span>
+              <small class="user-role">{% if current_user.role.value == 'ADMIN' %}Адміністратор{% elif current_user.role.value == 'MODERATOR' %}Модератор{% else %}Користувач{% endif %}</small>
+            </span>
+          </a>
+          <button class="icon-button" type="button" data-action="logout" title="Вийти" aria-label="Вийти">↗</button>
+        </div>
+        {% else %}
+        <nav class="main-nav" aria-label="Основна навігація">
+          <a href="/login" class="nav-link {% if request.url.path == '/login' %}active{% endif %}">Вхід</a>
+          <a href="/register" class="nav-link {% if request.url.path == '/register' %}active{% endif %}">Реєстрація</a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Перемкнути тему" title="Перемкнути тему">
+            <span class="theme-icon theme-icon-moon">{{ ui_icon('moon') }}</span>
+            <span class="theme-icon theme-icon-sun">{{ ui_icon('sun') }}</span>
+          </button>
+          <button class="locale-toggle" type="button" data-language-toggle aria-label="Перемкнути на англійську">EN</button>
+        </nav>
+        {% endif %}
+      </header>
+
+      <div class="app-main">
+        <main class="page-content">
+          {% block content %}{% endblock %}
+        </main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
