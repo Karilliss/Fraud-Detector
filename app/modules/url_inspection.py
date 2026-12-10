@@ -20,7 +20,7 @@ from PIL import Image, UnidentifiedImageError
 from app.core.config import settings
 
 LISTING_HOSTS = (
-    "olx.ua", "prom.ua", "auto.ria.com", "ria.com", "shafa.ua",
+    "olx.ua", "prom.ua", "shafa.ua",
     "rozetka.com.ua", "kasta.ua", "epicentrk.ua", "izi.ua",
 )
 IMAGE_HOSTS = (*LISTING_HOSTS, "olxcdn.com", "prom.ua", "shafastatic.net")

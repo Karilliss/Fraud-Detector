@@ -9,7 +9,7 @@
     "Введіть коректну адресу електронної пошти.": "Please enter a valid email address.",
     "Введіть допустиме значення.": "Please enter a valid value.",
     "Посилання на оголошення": "Listing URL",
-    "Імпорт доступний для публічних HTTPS-сторінок маркетплейсів-партнерів: OLX, Prom, AUTO.RIA, Shafa, Rozetka.": "Import supports public HTTPS pages from partner marketplaces: OLX, Prom, AUTO.RIA, Shafa, Rozetka.",
+    "Імпорт доступний для публічних HTTPS-сторінок маркетплейсів-партнерів: OLX, Prom, Shafa, Rozetka.": "Import supports public HTTPS pages from partner marketplaces: OLX, Prom, Shafa, Rozetka.",
     "Вкажіть заголовок і опис або додайте посилання на оголошення.": "Enter a title and description or provide a listing URL.",
     "У тексті вимагають передоплату або платіж до отримання товару.": "The listing requests advance payment before delivery.",
     "Продавець відмовляється від безпечної оплати або захищеної доставки.": "The seller refuses protected checkout or delivery.",
