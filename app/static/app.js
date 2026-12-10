@@ -772,16 +772,18 @@
       }
 
       const factors = $("[data-risk-factors]");
-      factors.replaceChildren();
-      const allFactors = collectRiskFactors(report.analysis_results).filter(
-        (item, index, list) => list.findIndex((other) => other.description === item.description) === index
-      );
-      if (!allFactors.length) factors.append(element("li", "Ризикових факторів не виявлено."));
-      allFactors.forEach(({ module, description }) => {
-        const row = document.createElement("li");
-        row.append(element("span", module.toUpperCase(), `tag ${module === "nlp" ? "red" : module === "cv" ? "amber" : "blue"}`), document.createTextNode(description));
-        factors.append(row);
-      });
+      if (factors) {
+        factors.replaceChildren();
+        const allFactors = collectRiskFactors(report.analysis_results).filter(
+          (item, index, list) => list.findIndex((other) => other.description === item.description) === index
+        );
+        if (!allFactors.length) factors.append(element("li", "Ризикових факторів не виявлено."));
+        allFactors.forEach(({ module, description }) => {
+          const row = document.createElement("li");
+          row.append(element("span", module.toUpperCase(), `tag ${module === "nlp" ? "red" : module === "cv" ? "amber" : "blue"}`), document.createTextNode(description));
+          factors.append(row);
+        });
+      }
 
       $("[data-report-moderation]").textContent = report.moderator_decision?.decision || (report.appeal ? "Оскарження подано" : "Не запитано");
       const timeline = $("[data-report-history]");

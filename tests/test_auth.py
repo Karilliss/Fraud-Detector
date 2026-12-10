@@ -134,7 +134,7 @@ def test_browser_login_uses_httponly_cookies_and_logout_revokes_session():
     report_page = client.get("/report/00000000-0000-4000-8000-000000000001")
     assert report_page.status_code == 200
     summary_section = report_page.text.split('data-report-summary', 1)[1].split('</section>', 1)[0]
-    risk_section = report_page.text.split('data-risk-factors', 1)[1].split('</section>', 1)[0]
+    risk_section = report_page.text.split('data-aggregate-details', 1)[1].split('</section>', 1)[0]
     assert 'data-module-results' not in summary_section
     assert 'data-risk-spans' not in summary_section
     assert 'data-module-results' in risk_section
