@@ -541,7 +541,7 @@
         return;
       }
       let metadata;
-      try { metadata = JSON.parse(String(form.get("metadata") || "{}")); }
+      try { metadata = JSON.parse(String(form.get("metadata") || '{"source":"web"}')); }
       catch { showMessage(message, "Метадані мають бути коректним JSON.", true); return; }
       const files = [...($("input[name=images]", formElement)?.files || [])];
       try {
