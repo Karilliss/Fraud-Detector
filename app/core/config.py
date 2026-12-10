@@ -96,6 +96,7 @@ class Settings(BaseSettings):
     fraud_threshold_suspicious: float = 0.66
     nlp_suspicious_threshold: float = 0.65
     nlp_dangerous_threshold: float = 0.80
+    nlp_insufficient_text_score: float = 0.75
     behavior_active_sessions_threshold: int = 6
     nlp_urgency_weight: float = 0.25
     nlp_prepayment_weight: float = 0.40

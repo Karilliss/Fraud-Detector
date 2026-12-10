@@ -438,7 +438,7 @@ class NLPAnalyzer:
                 })
         if low_confidence:
             risk_factors.append("insufficient_text_evidence")
-            score = max(score, float(rule_config.get("nlp_suspicious_threshold", settings.nlp_suspicious_threshold)))
+            score = max(score, float(rule_config.get("nlp_insufficient_text_score", settings.nlp_insufficient_text_score)))
             risk_spans.append({
                 "start": 0,
                 "end": len(original),

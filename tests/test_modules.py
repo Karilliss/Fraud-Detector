@@ -683,7 +683,8 @@ def test_nlp_detects_urgency_contacts_in_title_and_suspicious_links():
 def test_short_nlp_text_is_marked_low_confidence():
     result = NLPAnalyzer().analyze("Товар хороший")
     assert result["details"]["low_confidence"] is True
-    assert result["score"] >= settings.nlp_suspicious_threshold
+    assert result["score"] >= settings.nlp_insufficient_text_score
+    assert settings.nlp_insufficient_text_score > settings.nlp_suspicious_threshold
     assert "insufficient_text_evidence" in result["risk_factors"]
 
 
