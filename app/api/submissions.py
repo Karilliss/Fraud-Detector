@@ -12,7 +12,7 @@ import unicodedata
 import uuid
 import warnings
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -102,6 +102,13 @@ class ValidatedImage:
     data: bytes
     width: int
     height: int
+
+
+def quota_day_start(now: datetime | None = None) -> datetime:
+    """Початок квотної доби у поясі з конфігурації (за замовчуванням GMT+2), в UTC."""
+    quota_tz = timezone(timedelta(hours=settings.quota_timezone_offset_hours))
+    local_now = (now or datetime.now(timezone.utc)).astimezone(quota_tz)
+    return local_now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
 
 
 def _validate_plain_text(value: str, field_name: str) -> None:
@@ -436,7 +443,7 @@ def create_submission(
     user = db.query(User).filter(User.id == str(current_user.id)).with_for_update().first()
     if user is None or not user.is_active or not user.is_verified:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="authentication required")
-    today = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today = quota_day_start()
     used_quota = db.query(func.count(Submission.id)).filter(
         Submission.user_id == str(user.id), Submission.created_at >= today
     ).scalar() or 0

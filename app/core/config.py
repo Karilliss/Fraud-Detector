@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     max_images_per_submission: int = 3
     max_submission_body_bytes: int = 34 * 1024 * 1024
     daily_submission_quota: int = 100
+    quota_timezone_offset_hours: int = 2
     media_storage_path: str = "/data/media"
     analysis_failure_default_score: float = 0.5
     analysis_nlp_timeout_seconds: int = 2

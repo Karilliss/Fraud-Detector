@@ -474,7 +474,8 @@ def list_sessions(request: Request, current_user: User = Depends(get_current_use
 @router.get("/usage")
 def get_usage(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict[str, int | str]:
     now = _now()
-    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    from app.api.submissions import quota_day_start
+    day_start = quota_day_start(now)
     used = int(
         db.query(func.count(Submission.id))
         .filter(Submission.user_id == str(current_user.id), Submission.created_at >= day_start)

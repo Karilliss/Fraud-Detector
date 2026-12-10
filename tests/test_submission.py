@@ -740,3 +740,13 @@ def test_url_imported_submission_excludes_submitter_behavior(email_sink):
     assert behavior["active_sessions"] == 0
     assert behavior["account_age_days"] == 10_000
     assert behavior["text_reuse_count"] == 0
+
+def test_quota_day_starts_at_midnight_gmt_plus_2():
+    from app.api.submissions import quota_day_start
+
+    # 23:30 UTC = 01:30 GMT+2 наступної доби -> межа 22:00 UTC того ж дня
+    now = datetime(2026, 12, 9, 23, 30, tzinfo=timezone.utc)
+    assert quota_day_start(now) == datetime(2026, 12, 9, 22, 0, tzinfo=timezone.utc)
+    # 21:00 UTC = 23:00 GMT+2 -> межа 22:00 UTC попередньої доби
+    now = datetime(2026, 12, 9, 21, 0, tzinfo=timezone.utc)
+    assert quota_day_start(now) == datetime(2026, 12, 8, 22, 0, tzinfo=timezone.utc)
