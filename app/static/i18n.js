@@ -144,6 +144,7 @@
     "Створено": "Created", "Дата подання": "Submission date", "Аналіз": "Analysis", "Результат перевірки": "Check results", "Текст оголошення": "Listing text",
     "Очікування результату аналізу.": "Waiting for analysis results.", "Аудит": "Audit", "Історія подання": "Submission history",
     "Історія відсутня.": "No history available.", "Фактори ризику": "Risk factors", "Рішення": "Decision",
+    "Зображення та OCR-сигнали": "Images and OCR signals",
     "Оскаржити автоматичний verdict": "Appeal the automated verdict", "Надіслати оскарження": "Submit appeal",
     "Перегляд і вирішення спірних або автоматично ескальованих перевірок.": "Review and resolve disputed or automatically escalated checks.",
     "Перегляд і вирішення оскаржень користувачів.": "Review and resolve user appeals.",
