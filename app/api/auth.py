@@ -415,7 +415,7 @@ def request_password_reset(payload: EmailRequest, db: Session = Depends(get_db))
 def password_reset_form(token: str) -> HTMLResponse:
         page = """<!doctype html>
 <html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/static/styles.css?v=ui-20261209-02"><script src="/static/i18n.js?v=ui-20261209-07" defer></script>
+<link rel="stylesheet" href="/static/styles.css?v=ui-20261210-01"><script src="/static/i18n.js?v=ui-20261210-02" defer></script>
 <title>Відновлення пароля · Fraud Detector</title>
 <body><header class="topbar public-shell"><div class="brand-block"><div class="brand-mark">FD</div><div><div class="brand-name">Fraud Detector</div><small>Перевірка оголошень</small></div></div><button class="locale-toggle" type="button" data-language-toggle aria-label="Перемкнути на англійську">EN</button></header><main class="shell page-content"><section class="panel auth-panel"><p class="eyebrow">Обліковий запис</p><h1>Відновлення пароля</h1>
 <form id="reset-form" class="password-reset-form"><input id="reset-token" type="hidden" value="__TOKEN__">

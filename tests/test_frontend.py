@@ -16,9 +16,9 @@ def test_frontend_routes_render_markups():
         assert "data-theme-toggle" in response.text
         assert 'class="brand-mark" href="/dashboard" aria-label="Головна">FD</a>' in response.text
         assert response.text.index("localStorage.getItem(\"fraudDetectorTheme\")") < response.text.index("/static/styles.css")
-        assert "styles.css?v=ui-20261209-05" in response.text
-        assert "i18n.js?v=ui-20261209-12" in response.text
-        assert "app.js?v=ui-20261209-14" in response.text
+        assert "styles.css?v=ui-20261210-01" in response.text
+        assert "i18n.js?v=ui-20261210-02" in response.text
+        assert "app.js?v=ui-20261210-01" in response.text
 
     translation_script = client.get("/static/i18n.js").text
     app_script = client.get("/static/app.js").text
@@ -49,8 +49,8 @@ def test_frontend_routes_render_markups():
     reset_response = client.get("/auth/password/reset?token=layout-check")
     assert reset_response.status_code == 200
     assert 'class="password-reset-form"' in reset_response.text
-    assert "styles.css?v=ui-20261209-02" in reset_response.text
-    assert "i18n.js?v=ui-20261209-07" in reset_response.text
+    assert "styles.css?v=ui-20261210-01" in reset_response.text
+    assert "i18n.js?v=ui-20261210-02" in reset_response.text
     assert 'data-password-toggle="new-password"' in reset_response.text
     assert 'data-password-icon="hidden"' in reset_response.text and 'data-password-icon="visible"' in reset_response.text
     assert "Пробіли та інші символи заборонені." in reset_response.text
